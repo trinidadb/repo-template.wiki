@@ -6,7 +6,11 @@ This team uses Trunk-Based Development (TBD) to ensure a streamlined and efficie
   <img src="https://github.com/user-attachments/assets/dc22998c-987f-47c2-b67e-4ba5b3724a92" alt="image" width="650" />
 </div>
 
-When working with TBD is very important tu use `--rebase` when pulling from master,`git pull --rebase origin master`. Using the `--rebase` flag makes sure that our local master’s history aligns with the remote. It also prevents any ugly merge bubbles.
+When working with TBD is very important tu use `--rebase` when pulling from master.
+```shell
+git pull --rebase origin master
+```
+Using the `--rebase` flag makes sure that our local master’s history aligns with the remote. It also prevents any ugly merge bubbles.
 
 # Steps to follow
 

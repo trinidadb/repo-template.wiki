@@ -79,3 +79,50 @@ git rebase master
 git push origin <MY-BRANCH> -f
 ```
 Since we have added new commits to our branch’s git history, we need to pass in the **-f flag**. This will allow git to overwrite the history of the remote branch. If we don’t do this Git will error out when it sees that the local and remote `<MY-BRANCH>` branch’s history differ.
+
+## Cutting a Release
+
+It is common for Trunk-Based Development Teams to create a release branch on a just-in-time basis (e.g. few days before the release,or at the end of the sprint). That becomes a stable place, given the developers are still streaming their commits into the trunk at full speed.
+This release branch should not receive continued development work. Developers should not commit to the release branch.
+
+```shell
+git checkout master                    # checking out to our master branch
+git pull --rebase origin master        # ensure that our local master is up-to-date with the remote master
+git checkout -b release-YYYY-MM-DD     # create the RC branch
+git push origin release-YYYY-MM-DD     # push RC branch to remote
+```
+
+Release branches provide more stability than master, because we limit the commits that we push to them. We limit pushed commits by requiring all new commits to be added via a hotfix.
+
+### Introduce a codefix in a release
+
+The best practice for TBD team is to reproduce the bug on the trunk, fix it there with a test, and then cherry-pick it to the release branch.
+
+Hotfixing is the only way new commits should make their way onto the release branch.
+
+> **What’s hap­pen­ing when we run git-cherry-pick?**
+> 	Git is fetch­ing the changes in the spec­i­fied com­mit and replay­ing them in the cur­rent branch. The com­mits are not removed from the source branch; they remain intact.
+>  	Because this com­mit is being applied to a new branch and there­fore has dif­fer­ent con­tents it will get a dif­fer­ent hash than the source commit.
+> 
+ 	
+1. A new branch is created to develop functionality that fixes the problem in our release branch.
+1. The new branch is then merged into master.
+1. The commit/PR with the fix is cherry-picked onto our release branch.
+1. Then we do:
+```shell
+git checkout release-YYYY-MM-DD                  # checkout to our RC branch
+git cherry-pick -m 1 -x <SHA>                    # cherry pick commit onto our RC branch
+git push origin release-YYYY-MM-DD               # update remote RC with new fix
+```
+
+Release branches are pretty stable because of our hotfix process. However, there still exists the possibility of someone pushing commits to them. This makes them unfit for production. We will need to reference immutable code. It is time to cut a tag from our release branch.
+
+Cut a release by creating a tag on the release branch as follows:
+```shell
+git checkout release-YYYY-MM-DD
+git tag -a -m "Releasing version 1.0.0" 1.0.0
+git push origin --tags
+```
+
+## Tag instead of branch release
+Releasing from a tag on the trunk is a decent optimization for many teams, if possible. **The release branch can be avoided completely**. Perhaps if there is a bug in production and a branch is retroactively created from that tag, and the patch release can happen from there.

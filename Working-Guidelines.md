@@ -6,7 +6,7 @@ This team uses Trunk-Based Development (TBD) to ensure a streamlined and efficie
   <img src="https://github.com/user-attachments/assets/dc22998c-987f-47c2-b67e-4ba5b3724a92" alt="image" width="650" />
 </div>
 
-When working with TBD is very important tu use `--rebase` when pulling from master.
+When working with TBD is very important to use `--rebase` when pulling from master.
 ```shell
 git pull --rebase origin master
 ```
@@ -15,15 +15,16 @@ Using the `--rebase` flag makes sure that our local master’s history aligns wi
 # Steps to follow
 
 1. To develop a feature, start creating a new branch.
-1. Work on your feature, committing to this feature branch. Push the changes and create a pull request (PR).
+1. Work on your feature, committing to this feature branch. Push the changes and create a pull request (PR). Get the PR reviewed and approved.
 1. Merge your feature into the trunk branch. Delete your feature branch.
 1. Once enough features have been added, prepare your release.
 1. Create a release branch and tag it.
 
 ## Branch naming conventions
 
-* **Feature** : feature-{jira nº}/{3-5 word feature description}
-* **Hotfix** : hotfix-{jira nº}/{3-5 word feature description}
+* **Feature** : feature/{jira nº}-{3-5 word feature description}
+* **Bugfix** : bugfix/{jira nº}-{3-5 word feature description}
+* **Hotfix** : hotfix/{jira nº}-{3-5 word feature description}
 * **Release** : release-{YYYY-MM-DD}
 
 A new branch can be created running:
@@ -78,27 +79,27 @@ git rebase master
 ```
 > In this case `git rebase` allows us to temporarily remove any commits made on our branch, apply the missing commits from master onto our branch and then reapply our commits on top of them. This ensures that we’re keeping master’s commit history consistent across all branches. **During the rebase you might have to deal with conflicts, this is expected and unavoidable if there are changes**.
 
-3. Now that our branch is up-to-date, you should re-test our branch, make any necessary changes and push to our remote.
+3. Now that our branch is up-to-date, you should re-test our branch, make any necessary changes, and push to our remote.
 ```shell
 git push origin <MY-BRANCH> -f
 ```
-Since we have added new commits to our branch’s git history, we need to pass in the **-f flag**. This will allow git to overwrite the history of the remote branch. If we don’t do this Git will error out when it sees that the local and remote `<MY-BRANCH>` branch’s history differ.
+Since we have added new commits to our branch’s git history, we need to pass in the **-f flag**. This will allow git to overwrite the history of the remote branch. If we don’t do this Git will error out when it sees that the local and remote `<MY-BRANCH>` branch’s history differs.
 
 ## Cutting a Release
 
-It is common for Trunk-Based Development Teams to create a release branch on a just-in-time basis (e.g. few days before the release,or at the end of the sprint). That becomes a stable place, given the developers are still streaming their commits into the trunk at full speed.
+It is common for Trunk-Based Development Teams to create a release branch on a just-in-time basis (e.g. few days before the release, or at the end of the sprint). That becomes a stable place, given the developers are still streaming their commits into the trunk at full speed.
 This release branch should not receive continued development work. Developers should not commit to the release branch.
 
 ```shell
 git checkout master                    # checking out to our master branch
 git pull --rebase origin master        # ensure that our local master is up-to-date with the remote master
-git checkout -b release-YYYY-MM-DD     # create the RC branch
-git push origin release-YYYY-MM-DD     # push RC branch to remote
+git checkout -b release-YYYY-MM-DD     # create the release branch
+git push origin release-YYYY-MM-DD     # push release branch to remote
 ```
 
-Release branches provide more stability than master, because we limit the commits that we push to them. We limit pushed commits by requiring all new commits to be added via a hotfix.
+Release branches provide more stability than master because we limit the commits that we push to them. We limit pushed commits by requiring all new commits to be added via a hotfix.
 
-### Introduce a codefix in a release
+### Introduce a code fix in a release
 
 The best practice for TBD team is to reproduce the bug on the trunk, fix it there with a test, and then cherry-pick it to the release branch.
 
@@ -114,9 +115,9 @@ Hotfixing is the only way new commits should make their way onto the release bra
 1. The commit/PR with the fix is cherry-picked onto our release branch.
 1. Then we do:
 ```shell
-git checkout release-YYYY-MM-DD                  # checkout to our RC branch
-git cherry-pick -m 1 -x <SHA>                    # cherry pick commit onto our RC branch
-git push origin release-YYYY-MM-DD               # update remote RC with new fix
+git checkout release-YYYY-MM-DD                  # checkout to our release branch
+git cherry-pick -m 1 -x <SHA>                    # cherry pick commit onto our release branch
+git push origin release-YYYY-MM-DD               # update remote release with the new fix
 ```
 
 Release branches are pretty stable because of our hotfix process. However, there still exists the possibility of someone pushing commits to them. This makes them unfit for production. We will need to reference immutable code. It is time to cut a tag from our release branch.
@@ -129,4 +130,4 @@ git push origin --tags
 ```
 
 ## Tag instead of branch release
-Releasing from a tag on the trunk is a decent optimization for many teams, if possible. **The release branch can be avoided completely**. Perhaps if there is a bug in production and a branch is retroactively created from that tag, and the patch release can happen from there.
+Releasing from a tag on the trunk is a decent optimization for many teams, if possible. **The release branch can be avoided completely**. If there is a bug in production and a branch is retroactively created from that tag, the patch release can happen from there.

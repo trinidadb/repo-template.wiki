@@ -1,4 +1,3 @@
-## Continuous Integration/Continuous Development
 [Continuous integration (CI)](https://docs.github.com/en/actions/about-github-actions/understanding-github-actions) is a software practice that requires frequently committing code to a shared repository. Committing code more often detects errors sooner and reduces the amount of code a developer needs to debug when finding the source of an error. Frequent code updates also make it easier to merge changes from different members of a software development team. This is great for developers, who can spend more time writing code and less time debugging errors or resolving merge conflicts.
 
 When you commit code to your repository, you can continuously build and test the code to make sure that the commit doesn't introduce errors. Your tests can include code linters (which check style formatting), security checks, code coverage, functional tests, and other custom checks.
@@ -7,12 +6,17 @@ In summary, CI tools allow software developers to automate the process of integr
 
 Building and testing your code requires a server. You can build and test updates locally before pushing code to a repository, or you can use a CI server that checks for new code commits in a repository.
 
-On the other hand, CD tools allow teams to automate the process of deploying changes to source code in different environments, such as staging and production once they have passed through the continuous integration (CI) phase. What’s more, they provide a smooth and well-managed process of deployment, thereby minimizing the chances of introducing bugs or breaking changes into the live environment.
+On the other hand, [continuous deployment (CD)](https://docs.github.com/en/actions/about-github-actions/about-continuous-deployment-with-github-actions) tools allow teams to automate the process of deploying changes to source code in different environments, such as staging and production once they have passed through the continuous integration (CI) phase. What’s more, they provide a smooth and well-managed process of deployment, thereby minimizing the chances of introducing bugs or breaking changes into the live environment.
 
 **GitHub Actions** and **Jenkins** are two of the most critical CI\CD platforms an organization can opt for. The team chose GitHub Actions for its simplicity, direct integration with GitHub repositories, and minimal setup time, making it ideal for smaller teams without prior CI/CD pipelines. Unlike Jenkins, which requires server installation, ongoing maintenance, and expertise to configure, GitHub Actions provides a seamless experience with less overhead, allowing the team to quickly implement workflows without the complexity of managing infrastructure. As the team doesn't require advanced or complex pipelines, GitHub Actions was the most efficient, straightforward, and practical solution.
 
-
-
+<div align="center">
+  <a href="https://github.com/user-attachments/assets/90e3608a-91b0-48c5-9889-de32af3b5c2e">
+    <img src="https://github.com/user-attachments/assets/90e3608a-91b0-48c5-9889-de32af3b5c2e" alt="image" width="750" />
+  </a>
+  <br />
+  <em style="color: #a9a9a9;">Pros and Cons of GitHub Actions</em>
+</div>
 
 
 
@@ -20,9 +24,24 @@ On the other hand, CD tools allow teams to automate the process of deploying cha
 
 GitHub Actions is a GitHub integrated automation platform that allows teams to automate workflows, like building, testing, and deploying code directly from GitHub’s private or public repositories. It uses YAML-based configuration files, making it straightforward to implement. There is also a marketplace with reusable actions that simplifies the setup of common tasks.
 
-It can connect all the tools to automate each step of the software development workflow using pre-built or custom actions to automate tasks. You can configure your CI workflow to run when a GitHub event occurs (for example, when new code is pushed to your repository), on a set schedule, or when an external event occurs using the repository dispatch webhook.
+It can connect all the tools to automate each step of the software development workflow using pre-built or custom actions to automate tasks. You can configure your CI/CD workflows to run when a GitHub event occurs (for example, when new code is pushed to your repository), on a set schedule, or when an external event occurs using the repository dispatch webhook.
 
 Workflows can run on GitHub-hosted virtual machines, or on machines that you host yourself. GitHub offers you runners, which are Github-owned servers that may run Linux, Mac OS X, or Windows, and provide you with a workspace where you can develop, test, and publish your apps.
 
 GitHub runs your CI tests and provides the results of each test in the pull request, so you can see whether the change in your branch introduces an error. When all CI tests in a workflow pass, the changes you pushed are ready to be reviewed by a team member or merged. When a test fails, one of your changes may have caused the failure.
 
+GitHub Actions provides features that give you more control over deployments. For example, you can use environments to require approval for a job to proceed, restrict which branches can trigger a workflow, or limit access to secret variables. You can use concurrency to limit your CD pipeline to a maximum of one in-progress deployment and one pending deployment.
+
+GitHub Actions workflows contain one or more jobs that can run in sequential order or in parallel. Each job will run inside its own virtual machine runner, or inside a container, and has one or more steps that either run a script that you define or run an action, which is a reusable extension that can simplify your workflow.
+
+<div align="center">
+  <a href="https://github.com/user-attachments/assets/2976aaaf-d415-4535-a3c9-ab3767304e18">
+    <img src="https://github.com/user-attachments/assets/2976aaaf-d415-4535-a3c9-ab3767304e18" alt="image" height="300" />
+  </a>
+  <br />
+  <em style="color: #a9a9a9;">Diagram of a GitHub Action Workflow</em>
+</div>
+
+For more information about workflows, events, jobs actions, and runners click [here](https://docs.github.com/en/actions/about-github-actions/understanding-github-actions).
+
+Refer to [this guide](https://docs.github.com/en/actions/writing-workflows/quickstart) to learn how to write and view workflows.

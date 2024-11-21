@@ -6,11 +6,15 @@ This team uses Trunk-Based Development (TBD) to ensure a streamlined and efficie
   <img src="https://github.com/user-attachments/assets/dc22998c-987f-47c2-b67e-4ba5b3724a92" alt="image" width="650" />
 </div>
 
-The style used is going to be the one of ["Short-Lived Feature Branches"](https://trunkbaseddevelopment.com/styles/#short-lived-feature-branches). The branch should only last a couple of days. Any longer than two days, and there is a risk of the branch becoming a long-lived feature branch.
+The style used is going to be the one of ["Short-Lived Feature Branches (SLFB)"](https://trunkbaseddevelopment.com/styles/#short-lived-feature-branches). The branch should only last a couple of days. Any longer than two days, and there is a risk of the branch becoming a long-lived feature branch.
+
+To implement TBD effectively, there should be a comprehensive suite of unit and integration tests to avoid introducing bugs and regressions in the trunk branch. **(WIP!!!)**
 
 For more information about TBD you can reference:
-* [Beginners Guide from Statusno](https://statusneo.com/trunk-based-development/)
-* [Beginners Guide from Nebulaworks](https://www.nebulaworks.com/insights/posts/trunk-based-development-for-beginners/)
+* [Comparative of different branching strategies](https://medium.com/@sreekanth.thummala/choosing-the-right-git-branching-strategy-a-comparative-analysis-f5e635443423)
+* [Beginners Guide to TBD from Statusno](https://statusneo.com/trunk-based-development/)
+* [Beginners Guide to TBD from Nebulaworks](https://www.nebulaworks.com/insights/posts/trunk-based-development-for-beginners/)
+* [**User Guide to TBD**](https://vostanazatyan.com/posts/tbd/tbd-or-trunk-based-development/)
 
 When working with TBD is very important to use `--rebase` when pulling from master.
 ```shell
@@ -30,6 +34,17 @@ Using the `--rebase` flag makes sure that our local master’s history aligns wi
 
 To see a very interesting conversation that happened on Reddit about the release process click [here](https://www.reddit.com/r/devops/comments/1ebi0e2/how_are_you_guys_dealing_with_github_monorepo/).
 
+The process of developing a feature is as follows:
+
+The process of developing a feature is as follows:
+
+<div align="center">
+  <a href="https://github.com/user-attachments/assets/572780ef-3e32-44e8-a92a-6bcf8f8096de">
+    <img src="https://github.com/user-attachments/assets/572780ef-3e32-44e8-a92a-6bcf8f8096de" alt="image" height="650" />
+  </a>
+</div>
+
+
 ## Branch naming conventions
 
 * **Feature** : feature/{jira nº}-{3-5 word feature description}
@@ -43,7 +58,9 @@ You should not keep a release branch alive for a series of major releases, as th
 
 A new branch can be created running:
 
-`git checkout -b <my-branch>`
+````shell
+git checkout -b <my-branch>
+```
 
 ## Tag convention
 

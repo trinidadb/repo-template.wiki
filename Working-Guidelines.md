@@ -6,11 +6,17 @@ This team uses Trunk-Based Development (TBD) to ensure a streamlined and efficie
   <img src="https://github.com/user-attachments/assets/dc22998c-987f-47c2-b67e-4ba5b3724a92" alt="image" width="650" />
 </div>
 
+The style used is going to be the one of ["Short-Lived Feature Branches"](https://trunkbaseddevelopment.com/styles/#short-lived-feature-branches). The branch should only last a couple of days. Any longer than two days, and there is a risk of the branch becoming a long-lived feature branch.
+
+For more information about TBD you can reference:
+* [Beginners Guide from Statusno](https://statusneo.com/trunk-based-development/)
+* [Beginners Guide from Nebulaworks](https://www.nebulaworks.com/insights/posts/trunk-based-development-for-beginners/)
+
 When working with TBD is very important to use `--rebase` when pulling from master.
 ```shell
 git pull --rebase origin master
 ```
-Using the `--rebase` flag makes sure that our local master’s history aligns with the remote. It also prevents any ugly merge bubbles.
+Using the `--rebase` flag makes sure that our local master’s history aligns with the remote. It also prevents any ugly merge bubbles. For a visual representation of this process click [here](https://aulab.es/articulos-guias-avanzadas/92/el-comando-git-pull-en-git).
 
 # Steps to follow
 
@@ -18,7 +24,11 @@ Using the `--rebase` flag makes sure that our local master’s history aligns wi
 1. Work on your feature, committing to this feature branch. Push the changes and create a pull request (PR). Get the PR reviewed and approved.
 1. Merge your feature into the trunk branch. Delete your feature branch.
 1. Once enough features have been added, prepare your release.
-1. Create a release branch and tag it.
+1. Create a release branch. Deploy it in your testing environments.
+1. Validate that there are no bugs in your release branch. If there are, introduce a hotfix. If the error is reproducible on main, then it should be fixed there and cherrypicked to release. 
+1. When everything is ready tag your release branch and deploy it to production.
+
+To see a very interesting conversation that happened on Reddit about the release process click [here](https://www.reddit.com/r/devops/comments/1ebi0e2/how_are_you_guys_dealing_with_github_monorepo/).
 
 ## Branch naming conventions
 
@@ -26,6 +36,10 @@ Using the `--rebase` flag makes sure that our local master’s history aligns wi
 * **Bugfix** : bugfix/{jira nº}-{3-5 word feature description}
 * **Hotfix** : hotfix/{jira nº}-{3-5 word feature description}
 * **Release** : release-{YYYY-MM-DD}
+
+Refer to this [link](https://nvie.com/posts/a-successful-git-branching-model/) to see the use of each branch, but have in mind that the workflow followed here is not TBD but GitFlow.
+
+You should not keep a release branch alive for a series of major releases, as the only changes made to it should only come from cherry picks for bug fixes as found. The cherry picks should diminish to zero over time, and activity reconvenes around a newer release branch.
 
 A new branch can be created running:
 
@@ -129,5 +143,5 @@ git tag -a -m "Releasing version 1.0.0" 1.0.0
 git push origin --tags
 ```
 
-## Tag instead of branch release
-Releasing from a tag on the trunk is a decent optimization for many teams, if possible. **The release branch can be avoided completely**. If there is a bug in production and a branch is retroactively created from that tag, the patch release can happen from there.
+## Releasing directly from tags instead of branch release
+Releasing directly from a tag on the trunk is a decent optimization for many teams. **The release branch can be avoided completely**. If there is a bug in production and a branch is retroactively created from that tag, the patch release can happen from there. However, we are going to use the release branch approach.

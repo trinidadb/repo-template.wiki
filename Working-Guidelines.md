@@ -6,7 +6,7 @@ This team uses Trunk-Based Development (TBD) to ensure a streamlined and efficie
   <img src="https://github.com/user-attachments/assets/dc22998c-987f-47c2-b67e-4ba5b3724a92" alt="image" width="650" />
 </div>
 
-The style used is going to be the one of ["Short-Lived Feature Branches (SLFB)"](https://trunkbaseddevelopment.com/styles/#short-lived-feature-branches). The branch should only last a couple of days. Any longer than two days, and there is a risk of the branch becoming a long-lived feature branch.
+The TBD style used is going to be the one called ["Short-Lived Feature Branches (SLFB)"](https://trunkbaseddevelopment.com/styles/#short-lived-feature-branches). 
 
 To implement TBD effectively, there should be a comprehensive suite of unit and integration tests to avoid introducing bugs and regressions in the trunk branch. **(WIP!!!)**
 
@@ -24,17 +24,16 @@ Using the `--rebase` flag makes sure that our local master’s history aligns wi
 
 # Steps to follow
 
-1. To develop a feature, start creating a new branch.
-1. Work on your feature, committing to this feature branch. Push the changes and create a pull request (PR). Get the PR reviewed and approved.
-1. Merge your feature into the trunk branch. Delete your feature branch.
-1. Once enough features have been added, prepare your release.
+1. To develop a feature/fix/issue, start creating a new branch.
+1. Work on your code, committing to this branch. Push the changes and create a pull request (PR). **Get the PR reviewed and approved (the automated CI will require you to do so)**.
+> The sooner you open up a PR, the better, even if the PR isn’t ready yet (make sure to add WIP!). The more time the team has to discuss proposed changes and fixes, the higher the code quality will be. Reviewing small commits also facilitates the reviewer's job, so small, continuous, and constant reviews are encouraged.
+3. Merge your code into the trunk branch. Delete your branch.
+1. Once enough features have been added to the trunk, prepare your release.
 1. Create a release branch. Deploy it in your testing environments.
 1. Validate that there are no bugs in your release branch. If there are, introduce a hotfix. If the error is reproducible on main, then it should be fixed there and cherrypicked to release. 
 1. When everything is ready tag your release branch and deploy it to production.
 
 To see a very interesting conversation that happened on Reddit about the release process click [here](https://www.reddit.com/r/devops/comments/1ebi0e2/how_are_you_guys_dealing_with_github_monorepo/).
-
-The process of developing a feature is as follows:
 
 The process of developing a feature is as follows:
 
@@ -48,6 +47,8 @@ The process of developing a feature is as follows:
 
 ## Branch naming conventions
 
+Four types of branches can be created by developers:
+
 * **Feature** : feature/{jira nº}-{3-5 word feature description}
 * **Bugfix** : bugfix/{jira nº}-{3-5 word feature description}
 * **Hotfix** : hotfix/{jira nº}-{3-5 word feature description}
@@ -55,7 +56,9 @@ The process of developing a feature is as follows:
 
 Refer to this [link](https://nvie.com/posts/a-successful-git-branching-model/) to see the use of each branch, but have in mind that the workflow followed here is not TBD but GitFlow.
 
-You should not keep a release branch alive for a series of major releases, as the only changes made to it should only come from cherry picks for bug fixes as found. The cherry picks should diminish to zero over time, and activity reconvenes around a newer release branch.
+Feature branches should only last a couple of days. Any longer than two days, and there is a risk of the branch becoming a long-lived feature branch.
+
+You should not keep a release branch alive for a series of major releases, as the only changes made to it should only come from cherry picks for bug fixes as found. The cherry picks should diminish to zero over time, and activity reconvene around a newer release branch.
 
 A new branch can be created running:
 
@@ -65,7 +68,7 @@ git checkout -b <my-branch>
 
 ## Tag convention
 
-We will use **annotated tags** in this repo and we will use [semantic version](https://semver.org/) formatting (vX.Y.Z) to tag releases
+We will use **annotated tags** in this repo and we will use [semantic version](https://semver.org/) formatting (vX.Y.Z) to tag releases.
 
 ### What are tags?
 Git tags function as references that point to specific moments in a repository’s history. Typically used to mark versions of a project for release (e.g., v1.0, v2.0), a Git tag is akin to a static branch, maintaining a fixed position in the project’s timeline, unlike branches with a continuous history of commits.
@@ -83,7 +86,7 @@ There are two types of Git tags: lightweight and annotated.
 ```shell
 git tag -a v1.0 -m "Added first tag"
 ```
-We can then see the details of this tag by typing: `git show v1.0`
+We can then see the details of this tag by typing: `git show v1.0`.
 
 2. To push the tag: 
 ```shell
@@ -94,11 +97,11 @@ git push --tags origin master
 git tag
 ```
 
-By default, Git tags are not pushed to the remote repository. To push a specific tag: `git push origin <tagname>`, or you can push all tags with `git push --tags origin master`
+By default, Git tags are not pushed to the remote repository. To push a specific tag: `git push origin <tagname>`, or you can push all tags with `git push --tags origin master`.
 
 ## Dealing with merge conflicts
 
-If when trying to merge the PR, you encounter a merge confilct because another developer already merged them changes, you should do the following:
+If when trying to merge the PR, you encounter a merge conflict because another developer already merged their changes, you should do the following:
 1. Update our local master branch.
 ```shell
 git checkout master
@@ -109,7 +112,7 @@ git pull --rebase origin master
 git checkout <MY-BRANCH>
 git rebase master
 ```
-> In this case `git rebase` allows us to temporarily remove any commits made on our branch, apply the missing commits from master onto our branch and then reapply our commits on top of them. This ensures that we’re keeping master’s commit history consistent across all branches. **During the rebase you might have to deal with conflicts, this is expected and unavoidable if there are changes**.
+> In this case `git rebase` allows us to temporarily remove any commits made on our branch, apply the missing commits from master onto our branch, and then reapply our commits on top of them. This ensures that we keep master’s commit history consistent across all branches. **During the rebase you might have to deal with conflicts, this is expected and many times unavoidable**.
 
 3. Now that our branch is up-to-date, you should re-test our branch, make any necessary changes, and push to our remote.
 ```shell

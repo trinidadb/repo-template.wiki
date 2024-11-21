@@ -58,3 +58,7 @@ When developing your CI pipelines keep in mind that there's a compromise between
 ### Vulnerabilty scanning
 
 Generate reports->sarif-->Security
+
+### Linting
+
+### Testing

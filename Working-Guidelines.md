@@ -42,8 +42,9 @@ The process of developing a feature is as follows:
   <a href="https://github.com/user-attachments/assets/572780ef-3e32-44e8-a92a-6bcf8f8096de">
     <img src="https://github.com/user-attachments/assets/572780ef-3e32-44e8-a92a-6bcf8f8096de" alt="image" height="650" />
   </a>
+  <br />
+  <em style="color: #a9a9a9;">Feature release in SBFL</em>
 </div>
-
 
 ## Branch naming conventions
 
@@ -58,7 +59,7 @@ You should not keep a release branch alive for a series of major releases, as th
 
 A new branch can be created running:
 
-````shell
+```shell
 git checkout -b <my-branch>
 ```
 

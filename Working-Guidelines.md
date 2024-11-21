@@ -12,6 +12,8 @@ To implement TBD effectively, there should be a comprehensive suite of unit and 
 
 For more information about TBD you can reference:
 * [Comparative of different branching strategies](https://medium.com/@sreekanth.thummala/choosing-the-right-git-branching-strategy-a-comparative-analysis-f5e635443423)
+* [GitFlow vs TBD](https://www.toptal.com/software/trunk-based-development-git-flow)
+* [Benefits of TBD](https://www.atlassian.com/continuous-delivery/continuous-integration/trunk-based-development)
 * [Beginners Guide to TBD from Statusno](https://statusneo.com/trunk-based-development/)
 * [Beginners Guide to TBD from Nebulaworks](https://www.nebulaworks.com/insights/posts/trunk-based-development-for-beginners/)
 * [**User Guide to TBD**](https://vostanazatyan.com/posts/tbd/tbd-or-trunk-based-development/)

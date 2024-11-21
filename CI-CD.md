@@ -18,8 +18,6 @@ On the other hand, [continuous deployment (CD)](https://docs.github.com/en/actio
   <em style="color: #a9a9a9;">Pros and Cons of GitHub Actions</em>
 </div>
 
-
-
 ## Github Actions
 
 GitHub Actions is a GitHub integrated automation platform that allows teams to automate workflows, like building, testing, and deploying code directly from GitHub’s private or public repositories. It uses YAML-based configuration files, making it straightforward to implement. There is also a marketplace with reusable actions that simplifies the setup of common tasks.
@@ -36,7 +34,7 @@ GitHub Actions workflows contain one or more jobs that can run in sequential ord
 
 <div align="center">
   <a href="https://github.com/user-attachments/assets/2976aaaf-d415-4535-a3c9-ab3767304e18">
-    <img src="https://github.com/user-attachments/assets/2976aaaf-d415-4535-a3c9-ab3767304e18" alt="image" height="300" />
+    <img src="https://github.com/user-attachments/assets/2976aaaf-d415-4535-a3c9-ab3767304e18" alt="image" height="250" />
   </a>
   <br />
   <em style="color: #a9a9a9;">Diagram of a GitHub Action Workflow</em>

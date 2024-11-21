@@ -51,14 +51,28 @@ Refer to [this guide](https://docs.github.com/en/actions/writing-workflows/quick
 
 ## CI present in this repo
 
-During the development of the CI pipelines, efforts were made to address key aspects of quality and security, such as automating vulnerability scanning, implementing linting, and enabling the execution of unit tests. These processes were specifically configured for Python and Terraform. However, if additional languages are introduced in the future, it will be necessary to extend these checks to ensure consistent standards. To complement this setup, Dependabot was also integrated to automatically keep dependency versions in the repository up to date
+During the development of the CI pipelines, efforts were made to address key aspects of quality and security, such as automating vulnerability scanning, implementing linting, and enabling the execution of unit tests. **These processes were configured for Python and Terraform. However, if additional languages are introduced in the future, it will be necessary to extend these checks** to ensure consistent standards. To complement this setup, Dependabot was also integrated to automatically keep dependency versions in the repository up to date
 
 When developing your CI pipelines keep in mind that there's a compromise between code coverage and execution time.
 
-### Vulnerabilty scanning
+### Quality, Security, and Vulnerability Scanning
+
+We do this to try and make sure our code doesn't contain any security issues such as secret values, possible SQL injection routes, etc.
+
+The tools used were:
+
+**SonarQube** is an open-source platform designed to assess and manage code quality. Its primary purpose is to analyze static code and provide developers with actionable insights to improve the quality of their codebase. SonarQube helps in identifying issues related to bugs, vulnerabilities, and code smells. It offers a comprehensive range of rules that cover various programming languages.
+
+**CodeQL**, developed by GitHub, is a powerful code analysis engine that allows developers to query code using the QL language. It provides semantic code analysis capabilities, allowing developers to effectively identify code vulnerabilities, bugs, and security threats. CodeQL analyzes code at a deeper level, considering the whole codebase and its intricate dependencies. This enables it to discover vulnerabilities that may not be apparent through static code analysis alone. However, it has limited language support compared to SonarQube.
+
+**Bandit** is a tool designed to find common security issues in Python code. To do this Bandit processes each file, builds an AST from it, and runs appropriate plugins against the AST nodes.
+
+**Trivy**
+
+**Checkov**
 
 Generate reports->sarif-->Security
 
 ### Linting
 
-### Testing
+### Automated Testing

@@ -48,3 +48,13 @@ For more information about workflows, events, jobs actions, and runners click [h
 Refer to [this guide](https://docs.github.com/en/actions/writing-workflows/quickstart) to learn how to write and view workflows.
 
 # Aplication
+
+## CI present in this repo
+
+During the development of the CI pipelines, efforts were made to address key aspects of quality and security, such as automating vulnerability scanning, implementing linting, and enabling the execution of unit tests. These processes were specifically configured for Python and Terraform. However, if additional languages are introduced in the future, it will be necessary to extend these checks to ensure consistent standards. To complement this setup, Dependabot was also integrated to automatically keep dependency versions in the repository up to date
+
+When developing your CI pipelines keep in mind that there's a compromise between code coverage and execution time.
+
+### Vulnerabilty scanning
+
+Generate reports->sarif-->Security

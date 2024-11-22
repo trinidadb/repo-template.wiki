@@ -91,3 +91,9 @@ Linters are programs that advise about code quality and style by displaying warn
 
 ## Automated Testing
 
+# Usefull information
+
+## Enabling/Disabling workflows
+To learn how to enable/disable a workflow click [here](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow).
+
+## Artifacts VS Dependency Caching

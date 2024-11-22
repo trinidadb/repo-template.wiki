@@ -87,4 +87,7 @@ To export the SARIF report generated in a workflow to the GitHub "Security" --> 
 
 ## Linting
 
+Linters are programs that advise about code quality and style by displaying warnings and errors. There are different linters, for different programming languages. You can reference [this guide](https://trunk.io/learn/comparing-ruff-flake8-and-pylint-linting-speed) to see a comparison between the main Python linters. In this repository it is used **Flake8**, however, using **Pylint** is also an option. For the most part, Python linters verify against [PEP8](https://www.python.org/dev/peps/pep-0008/), the "official" Python style.
+
 ## Automated Testing
+

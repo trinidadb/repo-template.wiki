@@ -63,9 +63,27 @@ The tools used were:
 * **CodeQL**, developed by GitHub, is a powerful code analysis engine that allows developers to query code using the QL language. It provides semantic code analysis capabilities, allowing developers to effectively identify code vulnerabilities, bugs, and security threats. CodeQL analyzes code at a deeper level, considering the whole codebase and its intricate dependencies. This enables it to discover vulnerabilities that may not be apparent through static code analysis alone. However, it has limited language support compared to SonarQube.
 * **Bandit** is a tool designed to find common security issues in Python code. To do this Bandit processes each file, builds an AST from it, and runs appropriate plugins against the AST nodes.
 * **Trivy** is a comprehensive open-source vulnerability scanner that can detect security issues in various platforms, languages, and configuration files. Trivy is written in the Go programming language and targets container images, VMs, filesystems, GitHub repositories, and Kubernetes and Amazon Web Services deployments. The tool can be used to detect known vulnerabilities (CVEs), generate SBOMs, analyze licenses, and scan for misconfigurations and exposed secrets. One of its functions is detecting infrastructure as code (IaC) issues and misconfigurations. In this repo, it was used to scan Terraform files.
-* **Checkov** is a static code analysis tool for infrastructure as code (IaC) and also a software composition analysis (SCA) tool for images and open-source packages.
+* **Checkov** is a static code analysis tool for infrastructure as code (IaC) and also a software composition analysis (SCA) tool for images and open-source packages. 
 
-Generate reports->sarif-->Security
+As there is no expert in IaC on the team, it was decided to use two scanning tools for the Terraform code.
+
+### SARIF report generation
+
+Most of these tools support the generation of vulnerability reports in SARIF(Static Analysis Results Interchange Format) instead of JSON or other languages. Using SARIF offers several advantages, especially when integrating with GitHub’s security features.
+
+SARIF is a standardized format for static analysis tools, adopted by GitHub to improve interoperability between various security and code quality tools. This format is optimized for presenting static analysis results, including code scanning, vulnerability reports, and configuration misconfigurations, in a structured and detailed way. JSON formats can vary widely across tools, lacking the standardized structure that SARIF provides, which might make it harder to parse and integrate into automated workflows or dashboards.
+
+SARIF is natively supported by GitHub and integrates directly with the Security tab in the repository. This allows vulnerabilities to appear within GitHub’s Code Scanning Alerts, providing a centralized view where you can track and manage issues over time. When uploaded in SARIF, the vulnerabilities and misconfigurations are displayed with detailed annotations directly in the GitHub UI, highlighting affected lines of code and linking them to specific security issues.
+
+To export the SARIF report generated in a workflow to the GitHub "Security" --> "Code Scanning" tab, you can do it the following [way](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/uploading-a-sarif-file-to-github):
+
+```shell
+...
+      - name: Upload scan results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: my-scan-results.sarif
+```
 
 ## Linting
 

@@ -53,7 +53,7 @@ During the development of the CI pipelines, efforts were made to address key asp
 
 When developing your CI pipelines keep in mind that there's a compromise between code coverage and execution time.
 
-## Quality, Security, and Vulnerability Scanning
+## Security, and Vulnerability Scanning
 
 We do this to try and make sure our code doesn't contain any security issues such as secret values, possible SQL injection routes, etc.
 

@@ -91,6 +91,12 @@ Linters are programs that advise about code quality and style by displaying warn
 
 ## Automated Testing
 
+Automated tests are performed by a machine that executes a test script that was written in advance. These tests can vary in complexity, from checking a single method in a class to making sure that performing a sequence of complex actions in the UI leads to the same results. It's much more robust and reliable than manual tests – but the quality of your automated tests depends on how well your test scripts have been written.
+
+Click [here](https://www.atlassian.com/continuous-delivery/software-testing/types-of-software-testing) to see a very complete guide of the different types of tests that exist.
+
+**Pytest** is used in this repo to run unit tests (if present).
+
 # Usefull information
 
 ## Enabling/Disabling workflows

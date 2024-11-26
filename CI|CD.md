@@ -116,5 +116,5 @@ To learn how to enable/disable a workflow click [here](https://docs.github.com/e
 By caching dependencies and other frequently reused files, you can significantly reduce the time our workflows take to run.
 
 The two main parameters used to define a cache are:
-* `key`: Required The key created when saving a cache and the key used to search for a cache. It can be any combination of variables, context values, static strings, and functions. 
+* _key_: Required The key created when saving a cache and the key used to search for a cache. It can be any combination of variables, context values, static strings, and functions. 
 * _path_: Required The path(s) on the runner to cache or restore. Example for npm dependendencies: path: we specify the cache location (~/.npm) where npm stores the downloaded modules.

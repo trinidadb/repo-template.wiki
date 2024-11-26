@@ -99,7 +99,22 @@ Click [here](https://www.atlassian.com/continuous-delivery/software-testing/type
 
 # Usefull information
 
+## Checkout action
+
+It's one of the most used actions, you will probably find it in almost all workflows. This is an action that checks out your repository onto the runner, allowing you to run scripts or other actions against your code (such as build and test tools). You should use the checkout action any time your workflow will use the repository's code.
+
+It automatically checks out the branch associated with the event that triggered the workflow unless otherwise specified. For example, when a workflow is triggered by a pull request event (like on: pull_request), GitHub Actions automatically checks out the pull request branch by default when actions/checkout is used without specifying a branch. This is because GitHub Actions sets the `GITHUB_REF` environment variable to the pull request branch reference (e.g., `refs/pull/<PR-number>/merge`) when the event is a pull request. The `actions/checkout@v4` action reads from this environment variable by default.
+
 ## Enabling/Disabling workflows
 To learn how to enable/disable a workflow click [here](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow).
 
 ## Artifacts VS Dependency Caching
+[Artifacts](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow) and [caching](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows) are similar because they provide the ability to store files on GitHub, but each feature offers different use cases and cannot be used interchangeably.
+* Use caching when you want to reuse files that don't change often between jobs or workflow runs, such as building dependencies from a package management system.
+* Use artifacts when you want to save files produced by a job to view after a workflow run has ended, such as built binaries or build logs.
+
+By caching dependencies and other frequently reused files, you can significantly reduce the time our workflows take to run.
+
+The two main parameters used to define a cache are:
+* `key`: Required The key created when saving a cache and the key used to search for a cache. It can be any combination of variables, context values, static strings, and functions. 
+* _path_: Required The path(s) on the runner to cache or restore. Example for npm dependendencies: path: we specify the cache location (~/.npm) where npm stores the downloaded modules.

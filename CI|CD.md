@@ -129,4 +129,20 @@ By caching dependencies and other frequently reused files, you can significantly
 
 The two main parameters used to define a cache are:
 * _key_: Required The key created when saving a cache and the key used to search for a cache. It can be any combination of variables, context values, static strings, and functions. 
-* _path_: Required The path(s) on the runner to cache or restore. Example for npm dependendencies: path: we specify the cache location (~/.npm) where npm stores the downloaded modules.
+* _path_: Required The path(s) on the runner to cache or restore. Example for npm dependencies: path: we specify the cache location (~/.npm) where npm stores the downloaded modules.
+
+## Sonarqube configuration for CI
+
+To use SonarQube there are certain existing prerequisites. Before you begin, you need to make sure that you have a SonarQube account or an instance of SonarQube running on your local machine or on a remote server.
+
+1. Navigate to SonarQube in your web browser and logging with your admin credentials.
+1. Click on "Administrator icon → My Account→ Security → Generate" to generate a token for your project. Save this token
+1. Create a new project in SonarQube.
+1. Go to GitHub and add the SonarQube token as a Secret.
+1. Configure Github Actions to reference it.
+
+For a complete guide click [here](https://medium.com/@s.mehrotrasahil/integrate-sonarqube-in-github-actions-d89eafc7fd69)
+
+
+
+

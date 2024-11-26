@@ -97,6 +97,18 @@ Click [here](https://www.atlassian.com/continuous-delivery/software-testing/type
 
 **Pytest** is used in this repo to run unit tests (if present).
 
+# Implementation of CD pipeline
+
+The CD pipelines in this repository are less standardized compared to CI pipelines. This is because CD heavily depends on the framework or infrastructure being deployed to. A typical example might involve deploying the project using Terraform to a cloud service. Or performing the initial deployment to the cloud locally, and every time the app code is updated and pushed to the default branch, it is then automatically deployed to the cloud.
+
+GitHub provides robust tools for creating and managing environments and automating deployments across them. It allows you to define different deployment rules, permissions, and security measures for each environment, ensuring tailored control over the deployment processes.
+
+Additionally, variables and secrets can be configured for each environment, further enabling flexible and secure deployment workflows.
+
+If you click [here](https://blog.cortanadesign.com.au/2023/04/06/what-you-can-and-cannot-do-with-github-environment-secrets-and-variables/) you can check different ways in which code can be deployed to environments.
+
+For official documentation about environments and how to manage them click [here](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment).
+
 # Usefull information
 
 ## Checkout action
